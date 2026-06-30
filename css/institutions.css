@@ -1,0 +1,253 @@
+:root {
+  --royal-blue: #0c4f8a;
+  --royal-blue-dark: #08335d;
+  --royal-blue-deep: #062644;
+  --royal-blue-soft: #2b78bf;
+  --royal-blue-light: #4a8fc7;
+  --royal-blue-lighter: #6aafdf;
+  --royal-blue-pale: #d4e4f5;
+  --gold: #d5ae57;
+  --gold-deep: #b78d36;
+  --gold-light: #e8c97a;
+  --white: #ffffff;
+  --bg: #f0f5fb;
+  --bg-soft: #e8eef6;
+  --card: #ffffff;
+  --text: #112033;
+  --text-soft: #4a6078;
+  --text-light: #7a8fa8;
+  --border: #d5e0ec;
+  --error: #d44949;
+  --success: #1d9b58;
+  --shadow-sm: 0 6px 18px rgba(7,31,57,0.08);
+  --shadow-md: 0 18px 40px rgba(7,31,57,0.12);
+  --shadow-lg: 0 28px 80px rgba(7,31,57,0.18);
+  --radius-sm: 12px;
+  --radius-md: 22px;
+  --radius-lg: 34px;
+  --transition: all 0.3s ease;
+  --topbar-height: 39px;
+}
+
+body.dark-mode {
+  --royal-blue: #6aafdf;
+  --royal-blue-dark: #1a3a5a;
+  --royal-blue-deep: #0d1f30;
+  --royal-blue-soft: #4a8fc7;
+  --royal-blue-light: #8ac4ed;
+  --royal-blue-lighter: #a8d4f0;
+  --royal-blue-pale: #1a3a5a;
+  --gold: #e8c97a;
+  --gold-deep: #d5ae57;
+  --gold-light: #f0dca8;
+  --white: #0d1f30;
+  --bg: #0a1825;
+  --bg-soft: #0f2338;
+  --card: #132b42;
+  --text: #e8f0f8;
+  --text-soft: #a0b8d0;
+  --text-light: #7a9ab8;
+  --border: rgba(106,175,223,0.15);
+  --shadow-sm: 0 8px 18px rgba(0,0,0,0.25);
+  --shadow-md: 0 20px 42px rgba(0,0,0,0.35);
+  --shadow-lg: 0 30px 70px rgba(0,0,0,0.45);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Inter",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;transition:background .4s ease,color .4s ease}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.container{width:min(1260px,calc(100% - 40px));margin:0 auto}
+
+.top-accreditation-bar{position:sticky;top:0;z-index:1300;background:var(--white);color:var(--royal-blue-dark);border-bottom:1px solid var(--border);font-size:.8rem;font-weight:600;overflow:hidden}
+body.dark-mode .top-accreditation-bar{background:var(--royal-blue-deep);color:var(--text)}
+.top-accreditation-bar__inner{text-align:center;padding:10px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:900px){
+  .top-accreditation-bar__inner{white-space:nowrap;display:block;animation:tickerScroll 22s linear infinite;padding:10px 0;text-align:left;padding-left:100%}
+}
+@keyframes tickerScroll{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-100%)}
+}
+
+.hero-wrapper{padding:14px 12px 0}
+.hero-card{position:relative;border-radius:0 0 var(--radius-lg) var(--radius-lg);overflow:visible;background:linear-gradient(135deg,#2b77bf,#0b4b88);box-shadow:var(--shadow-lg)}
+body.dark-mode .hero-card{background:linear-gradient(135deg,#1a4a7a,#0a2a5a)}
+
+.college-header{position:fixed;top:var(--topbar-height);left:12px;right:12px;z-index:1200;padding:12px 22px;background:linear-gradient(to right,rgba(7,36,65,.92),rgba(12,79,138,.82));backdrop-filter:blur(12px);border-radius:0 0 20px 20px;box-shadow:var(--shadow-md);transition:var(--transition)}
+body.dark-mode .college-header{background:linear-gradient(to right,rgba(10,30,50,.95),rgba(20,60,100,.90))}
+.college-header.header-scrolled{padding:14px 28px;background:linear-gradient(to right,rgba(7,36,65,.98),rgba(8,59,106,.95))}
+body.dark-mode .college-header.header-scrolled{background:linear-gradient(to right,rgba(8,20,35,.98),rgba(15,40,70,.95))}
+.header-inner{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
+.logo-area{display:flex;align-items:center;gap:14px;min-width:0}
+.logo-img{width:64px;height:auto;object-fit:contain;background:transparent;border:none;box-shadow:none}
+.college-title h1{font-size:1rem;line-height:1.05;font-weight:800;color:#fff;letter-spacing:.02em}
+.college-title h2{font-size:.7rem;font-weight:500;color:rgba(255,255,255,.92);letter-spacing:.05em;margin-top:4px}
+.primary-nav{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap}
+.nav-link{color:#fff;font-size:.78rem;font-weight:600;padding:8px 10px;border-radius:999px;transition:var(--transition)}
+.nav-link:hover,.nav-link.active{background:rgba(255,255,255,.14)}
+.header-actions{display:flex;align-items:center;gap:6px}
+.apply-now-btn{padding:8px 12px;border-radius:999px;background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:#16212d;font-weight:800;font-size:.78rem;transition:var(--transition);box-shadow:var(--shadow-sm)}
+.apply-now-btn:hover{transform:translateY(-2px)}
+.header-icon-btn{width:36px;height:36px;border:none;border-radius:50%;background:rgba(255,255,255,.94);color:var(--royal-blue-dark);display:inline-flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm);transition:var(--transition)}
+.header-icon-btn:hover{transform:translateY(-2px);background:#fff}
+.mobile-menu-btn{display:none;width:36px;height:36px;border:none;border-radius:50%;background:rgba(255,255,255,.94);color:var(--royal-blue-dark)}
+
+.hero-media{position:relative;min-height:580px}
+.hero-image{width:100%;min-height:580px;object-fit:cover;object-position:center;filter:brightness(1.1)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(6,38,68,.10),rgba(6,38,68,.02)),linear-gradient(to top,rgba(6,38,68,.12),rgba(6,38,68,0))}
+.hero-floating-card{position:absolute;left:26%;bottom:-120px;transform:translateX(-50%);width:440px;background:linear-gradient(135deg,#0a3a6a,#1a5a8a);color:#fff;padding:34px 30px;z-index:25;box-shadow:var(--shadow-lg);border-radius:var(--radius-sm)}
+.hero-kicker{display:inline-block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.72);font-weight:700;margin-bottom:10px}
+.hero-floating-card h2{font-family:"Playfair Display",serif;font-size:2.25rem;line-height:1.08;margin-bottom:10px}
+.hero-floating-card p{font-size:.96rem;color:rgba(255,255,255,.88)}
+
+.section-kicker{display:inline-block;margin-bottom:10px;color:var(--royal-blue);font-size:.82rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.section-kicker--light{color:rgba(255,255,255,.84)}
+.section-title{font-family:"Playfair Display",serif;font-size:clamp(2rem,3vw,2.8rem);line-height:1.12;color:var(--royal-blue-deep);margin-bottom:12px}
+body.dark-mode .section-title{color:var(--text)}
+.section-subtitle{color:var(--text-soft);font-size:1rem;max-width:700px}
+.section-head{text-align:center;max-width:860px;margin:0 auto 42px}
+.section-head--light .section-title,.section-head--light .section-subtitle{color:#fff}
+
+/* INTRO */
+.intro-section{padding:120px 0 60px;background:var(--bg)}
+.intro-section .section-subtitle{max-width:900px;margin:0 auto;line-height:1.8}
+
+/* INSTITUTIONS */
+.institutions-section{padding:86px 0;background:var(--bg-soft)}
+.institutions-section:nth-child(odd){background:var(--bg)}
+.institutions-section--schools{background:var(--bg)}
+body.dark-mode .institutions-section{background:var(--bg-soft)}
+body.dark-mode .institutions-section--schools{background:var(--bg)}
+
+.institutions-grid{display:grid;grid-template-columns:1fr;gap:32px;max-width:900px;margin:0 auto}
+
+.institution-card{display:grid;grid-template-columns:0.9fr 1.1fr;gap:0;background:var(--card);border-radius:var(--radius-md);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow-md);transition:var(--transition)}
+.institution-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--royal-blue-soft)}
+
+.institution-card__img-wrap{overflow:hidden;height:260px;min-height:260px}
+.institution-card__img-wrap img{width:100%;height:260px;object-fit:cover;transition:transform .5s ease}
+.institution-card:hover .institution-card__img-wrap img{transform:scale(1.05)}
+
+.institution-card__body{padding:28px 26px;display:flex;flex-direction:column;justify-content:center}
+.institution-card__body h3{font-size:1.18rem;line-height:1.3;font-weight:800;color:var(--royal-blue-dark);margin-bottom:12px}
+body.dark-mode .institution-card__body h3{color:var(--text)}
+
+.institution-card__address{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px;color:var(--text-soft);font-size:.92rem;line-height:1.5}
+.institution-card__address i{color:var(--gold-deep);margin-top:3px;flex-shrink:0}
+body.dark-mode .institution-card__address i{color:var(--gold)}
+
+.institution-card__body p{color:var(--text-soft);font-size:.94rem;line-height:1.75;margin-bottom:16px}
+
+.institution-card__link{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(12,79,138,.08);color:var(--royal-blue);font-weight:700;font-size:.88rem;width:fit-content;transition:var(--transition)}
+.institution-card__link:hover{background:var(--royal-blue);color:#fff}
+body.dark-mode .institution-card__link{background:rgba(106,175,223,.12);color:var(--royal-blue-light)}
+body.dark-mode .institution-card__link:hover{background:var(--royal-blue-soft);color:#fff}
+
+/* BRANCHES */
+.branches-section{padding:86px 0;background:linear-gradient(135deg,#0a2a5a,#1a5a8a);color:#fff}
+body.dark-mode .branches-section{background:linear-gradient(135deg,#061a30,#0a3a6a)}
+
+.branches-list{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:960px;margin:0 auto}
+.branch-item{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.08);border-radius:var(--radius-sm);padding:20px 18px;border:1px solid rgba(255,255,255,.10);transition:var(--transition)}
+.branch-item:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+.branch-item__icon{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--gold);flex-shrink:0}
+.branch-item__info h4{font-size:.98rem;margin-bottom:4px;line-height:1.3}
+.branch-item__info p{font-size:.84rem;color:rgba(255,255,255,.78);line-height:1.5}
+
+/* CTA */
+.cta-section{padding:86px 0;background:var(--bg)}
+.cta-card{background:linear-gradient(135deg,#0a3a6a,#1a5a8a);border-radius:var(--radius-lg);padding:52px 40px;text-align:center;color:#fff;box-shadow:var(--shadow-lg)}
+body.dark-mode .cta-card{background:linear-gradient(135deg,#061a30,#0a3a6a)}
+.cta-card h2{font-family:"Playfair Display",serif;font-size:clamp(1.8rem,3vw,2.4rem);margin-bottom:14px}
+.cta-card p{font-size:1.05rem;color:rgba(255,255,255,.86);margin-bottom:24px;max-width:600px;margin-left:auto;margin-right:auto}
+.cta-btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;background:linear-gradient(135deg,var(--royal-blue),var(--royal-blue-dark));color:#fff;font-weight:700;transition:var(--transition);box-shadow:var(--shadow-sm)}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.cta-btn--light{background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:#16212d}
+
+/* FOOTER */
+.main-footer{background:#071727;color:#dce7f3;padding:56px 0 24px;margin-top:0}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.1fr;gap:32px;margin-bottom:34px}
+.footer-col h3,.footer-col h4{color:#fff;margin-bottom:14px}
+.footer-col p,.footer-col li,.footer-col a{color:#dce7f3}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:10px}
+.footer-col a:hover{color:var(--gold)}
+.footer-logo-img{width:86px;height:auto;object-fit:contain;background:transparent;padding:0;margin-bottom:14px;border:none;box-shadow:none}
+.footer-socials{display:flex;gap:12px;margin-top:18px}
+.footer-socials a{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);display:inline-flex;align-items:center;justify-content:center;transition:var(--transition)}
+.footer-socials a:hover{background:var(--gold);color:#112033}
+.contact-list li{display:flex;gap:10px;align-items:flex-start}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);padding-top:22px;text-align:center;color:#b8c8d8;font-size:.9rem}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .hero-floating-card{left:34%}
+  .institution-card{grid-template-columns:1fr}
+  .institution-card__img-wrap{min-height:220px}
+  .institution-card__img-wrap img{min-height:220px}
+}
+
+@media(max-width:980px){
+  .college-header{left:10px;right:10px;top:var(--topbar-height);padding:12px 16px}
+  .header-inner{grid-template-columns:auto auto auto;gap:10px}
+  .mobile-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px}
+  .primary-nav{position:absolute;top:calc(100% + 10px);left:0;right:0;display:none;flex-direction:column;align-items:stretch;background:rgba(8,51,93,.97);border-radius:18px;padding:16px;box-shadow:var(--shadow-lg);z-index:50}
+  body.dark-mode .primary-nav{background:rgba(10,30,50,.98)}
+  .primary-nav.open{display:flex}
+  .primary-nav{max-height:calc(100vh - var(--topbar-height) - 120px);overflow-y:auto}
+  .nav-link{padding:10px 12px}
+  .logo-img{width:58px}
+  .college-title h1{font-size:.9rem}
+  .college-title h2{font-size:.66rem}
+  .hero-media,.hero-image{min-height:480px}
+  .hero-floating-card{width:min(420px,calc(100% - 40px));left:50%;transform:translateX(-50%);bottom:-110px}
+  .intro-section{padding:100px 0 40px}
+  .institutions-section{padding:60px 0}
+  .branches-list{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+}
+
+@media(max-width:640px){
+  :root{--topbar-height:36px}
+  .container{width:min(100% - 24px,1260px)}
+  .top-accreditation-bar{font-size:.72rem}
+  .college-header{left:6px;right:6px;padding:10px 14px}
+  .logo-img{width:48px}
+  .college-title h1{font-size:.78rem}
+  .college-title h2{font-size:.6rem}
+  .header-actions{gap:6px}
+  .header-icon-btn,.mobile-menu-btn{width:34px;height:34px}
+  .apply-now-btn{display:inline-flex;padding:7px 10px;font-size:.72rem}
+  .hero-media,.hero-image{min-height:400px}
+  .hero-floating-card{padding:20px 16px;bottom:-100px;width:calc(100% - 24px)}
+  .hero-floating-card h2{font-size:1.8rem}
+  .section-title{font-size:1.8rem}
+  .institutions-section{padding:44px 0}
+  .intro-section{padding:80px 0 30px}
+  .institution-card__body{padding:22px 18px}
+  .institution-card__body h3{font-size:1.05rem}
+  .institution-card__img-wrap{min-height:200px}
+  .branches-list{gap:12px}
+  .branch-item{padding:16px 14px}
+  .cta-card{padding:36px 20px}
+}
+@media(max-width:480px){
+  .college-header{left:6px;right:6px;padding:8px 12px}
+  .logo-img{width:40px}
+  .college-title h1{font-size:.68rem}
+  .college-title h2{font-size:.55rem}
+  .header-inner{gap:6px}
+  .header-icon-btn,.mobile-menu-btn{width:30px;height:30px;font-size:.78rem}
+  .apply-now-btn{padding:5px 8px;font-size:.65rem}
+  .hero-media,.hero-image{min-height:340px}
+  .hero-floating-card{padding:18px 14px;bottom:-100px;width:calc(100% - 16px)}
+  .hero-floating-card h2{font-size:1.3rem}
+  .hero-floating-card p{font-size:.82rem}
+  .hero-kicker{font-size:.68rem}
+  .footer-grid{grid-template-columns:1fr}
+}
