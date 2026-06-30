@@ -208,14 +208,6 @@ body.dark-mode .modal-overlay .modal-body .modal-highlight{background:rgba(106,1
 .modal-close:hover{opacity:1}
 @keyframes modalIn{from{transform:scale(.95);opacity:0}to{transform:scale(1);opacity:1}}
 
-/* ── IMG-ONLY LIGHTBOX ── */
-.img-lightbox{display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.9);justify-content:center;align-items:center;padding:40px;cursor:pointer}
-.img-lightbox.open{display:flex}
-.img-lightbox img{max-width:95vw;max-height:95vh;object-fit:contain;border-radius:var(--radius-sm);cursor:default}
-.img-lightbox__close{position:fixed;top:20px;right:28px;font-size:2.4rem;color:#fff;background:none;border:none;cursor:pointer;opacity:.8;z-index:10;transition:opacity .2s}
-.img-lightbox__close:hover{opacity:1}
-@media(max-width:640px){.img-lightbox{padding:16px}.img-lightbox__close{top:12px;right:16px;font-size:2rem}}
-
 /* ── CTA ── */
 .cta-section{padding:80px 0;background:var(--bg)}
 .cta-panel{background:linear-gradient(135deg,#0a3a6a,#1a5a8a);border-radius:var(--radius-lg);padding:52px 48px;display:grid;grid-template-columns:1.4fr .7fr;gap:40px;align-items:center;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}

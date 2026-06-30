@@ -160,19 +160,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.style.overflow = "";
   }
 
-  /* Img-only cards — show full image in a simple lightbox */
-  function openImgLightbox(src) {
-    const el = document.createElement("div");
-    el.className = "img-lightbox";
-    el.innerHTML = `<button class="img-lightbox__close">&times;</button><img src="${src}" alt="" />`;
-    el.addEventListener("click", (e) => { if (e.target === el) el.remove(); });
-    el.querySelector(".img-lightbox__close").addEventListener("click", () => el.remove());
-    document.addEventListener("keydown", function handler(e) { if (e.key === "Escape") { el.remove(); document.removeEventListener("keydown", handler); } });
-    document.body.appendChild(el);
-    document.body.style.overflow = "hidden";
-    requestAnimationFrame(() => el.classList.add("open"));
-  }
-
   document.querySelectorAll(".achievement-card:not(.achievement-card--imgonly)").forEach((card) => {
     card.addEventListener("click", () => {
       const img = card.getAttribute("data-img");
@@ -181,13 +168,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const desc = card.getAttribute("data-desc");
       const highlight = card.getAttribute("data-highlight");
       openAchievementModal(img, cat, title, desc, highlight);
-    });
-  });
-
-  document.querySelectorAll(".achievement-card--imgonly").forEach((card) => {
-    card.addEventListener("click", () => {
-      const img = card.querySelector("img");
-      if (img) openImgLightbox(img.src);
     });
   });
 
